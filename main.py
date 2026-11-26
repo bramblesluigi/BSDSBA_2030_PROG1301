@@ -34,15 +34,26 @@ positions = np.array(positions)
 # Render plot to Pygame surface
 fig = plt.figure(figsize=(8, 6))
 ax = fig.add_subplot(111, projection='3d')
-ax.plot(positions[:, 0], positions[:, 1], positions[:, 2], color='royalblue', label='Half-Loop')
+ax.plot(positions[:, 0], positions[:, 1], positions[:, 2],
+        color='royalblue', label='Half-Loop')
 ax.legend()
 
+# Label the axes
+ax.set_xlabel("X")
+ax.set_ylabel("Y")
+ax.set_zlabel("Z")
+
 fig.canvas.draw()
-plot_surf = pygame.image.frombuffer(fig.canvas.buffer_rgba(), fig.canvas.get_width_height(), "RGBA")
+plot_surf = pygame.image.frombuffer(
+    fig.canvas.buffer_rgba(),
+    fig.canvas.get_width_height(),
+    "RGBA"
+)
 plt.close(fig)
 
 # Pygame loop
 pygame.init()
+pygame.display.set_caption("3D Immelmann Turn Simulation")  # Add title
 screen = pygame.display.set_mode((1800, 1200))
 clock = pygame.time.Clock()
 font = pygame.font.Font(None, 36)
