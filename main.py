@@ -51,22 +51,26 @@ screen = pygame.display.set_mode((1800, 1200))
 clock = pygame.time.Clock()
 font = pygame.font.Font(None, 36)
 time = 0
+paused = False
 
 while True:
     dt = clock.tick(60) / 1000
+
     for event in pygame.event.get():
         if event.type == pygame.QUIT:
             pygame.quit()
             sys.exit()
 
-elif event.type == pygame.KEYDOWN: 
-    if event.key == pygame.K_SPACE:
-        paused = not paused 
-    if event.key == pygame.K_r: 
-        time = 0 
-        
-    if not paused: 
+        elif event.type == pygame.KEYDOWN:
+            if event.key == pygame.K_SPACE:
+                paused = not paused
+
+            if event.key == pygame.K_r:
+                time = 0
+
+    if not paused:
         time += dt
+
     h, m, s = int(time // 3600), int(time % 3600 // 60), int(time % 60)
 
     screen.fill((30, 30, 30))
